@@ -43,3 +43,8 @@
 - user_prompt: "swagger instead of this. And also create the repo for me"
 - assistant_response_summary: "Replaced Scalar with Swagger UI at /swagger (UseSwaggerUI, UserId security scheme), restarted the demo API with its data kept, scanned for secrets, and created and pushed the public repository devsergioherrera/ridgeline-quote-approvals."
 - files_affected: "apps/api/Program.cs, apps/api/Ridgeline.Api.csproj, apps/api/OpenApi/UserIdSecurityTransformer.cs, README.md, .chat-history/log.md"
+---
+- timestamp: "2026-12-28T21:34:52-05:00"
+- user_prompt: "This has lots of files. I dont like that. I dont like either that I didnt got like a guide on how to test it, and also didnt have a cli tool like a Makefile in order to do the tests that are being asked on the demo"
+- assistant_response_summary: "Merged small C# files from 165 to 50 without changing behavior, added a Makefile (up, load, test, demo, demo-*, audit, metrics, reset) and a testing guide in the README. Ran every demo command on an isolated copy."
+- files_affected: "Makefile, README.md, core/**, apps/**, tests/**, .chat-history/log.md"
