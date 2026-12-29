@@ -10,7 +10,8 @@ public sealed class RuleConfiguration : IEntityTypeConfiguration<Rule>
     {
         builder.ToTable("RULE");
         builder.HasKey(entity => entity.Id).HasName("PK_RULE");
-        builder.Property(entity => entity.Id).ValueGeneratedOnAdd();
+        // Explicit because EF does not infer auto-increment for a typed key.
+        builder.Property(entity => entity.Id).ValueGeneratedOnAdd().UseAutoincrement();
         builder.HasMany(entity => entity.Conditions).WithOne().HasForeignKey("RuleId").IsRequired()
             .OnDelete(DeleteBehavior.Cascade).HasConstraintName("FK_RULE_CONDITION_RULE");
         builder.Property(entity => entity.Id).HasColumnName("ID");

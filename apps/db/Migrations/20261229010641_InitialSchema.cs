@@ -59,7 +59,8 @@ namespace Ridgeline.Persistence.Migrations
                 name: "RULE",
                 columns: table => new
                 {
-                    ID = table.Column<int>(type: "INTEGER", nullable: false),
+                    ID = table.Column<int>(type: "INTEGER", nullable: false)
+                        .Annotation("Sqlite:Autoincrement", true),
                     NAME = table.Column<string>(type: "TEXT", nullable: false),
                     KIND = table.Column<string>(type: "TEXT", nullable: false),
                     PRIORITY = table.Column<int>(type: "INTEGER", nullable: false),
