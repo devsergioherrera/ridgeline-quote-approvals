@@ -11,7 +11,6 @@ using Ridgeline.Application.Ports;
 using Ridgeline.Integrations;
 using Ridgeline.Integrations.Time;
 using Ridgeline.Persistence;
-using Scalar.AspNetCore;
 
 WebApplicationBuilder builder = WebApplication.CreateBuilder(args);
 
@@ -52,9 +51,12 @@ app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapOpenApi();
-app.MapScalarApiReference(options => options
-    .WithTitle("Ridgeline Quote Approvals")
-    .AddPreferredSecuritySchemes(UserIdAuthenticationHandler.SchemeName));
+app.UseSwaggerUI(options =>
+{
+    options.DocumentTitle = "Ridgeline Quote Approvals";
+    options.SwaggerEndpoint("/openapi/v1.json", "Ridgeline Quote Approvals");
+    options.EnablePersistAuthorization();
+});
 app.MapGet("/health", () => TypedResults.Ok()).ExcludeFromDescription();
 
 RouteGroupBuilder api = app.MapGroup(string.Empty).RequireAuthorization();

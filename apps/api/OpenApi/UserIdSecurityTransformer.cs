@@ -4,7 +4,7 @@ using Ridgeline.Api.Auth;
 
 namespace Ridgeline.Api.OpenApi;
 
-/// <summary>Shows the user id field in Scalar and sends it with every request.</summary>
+/// <summary>Shows the user id field in Swagger UI and sends it with every request.</summary>
 public sealed class UserIdSecurityTransformer : IOpenApiDocumentTransformer
 {
     public Task TransformAsync(
