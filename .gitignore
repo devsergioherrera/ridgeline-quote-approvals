@@ -2,6 +2,7 @@ bin/
 obj/
 .vs/
 .env
+outputs/*.tmp
 *.db
 *.db-shm
 *.db-wal

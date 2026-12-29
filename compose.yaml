@@ -1,0 +1,34 @@
+services:
+  api:
+    build: .
+    user: "${HOST_UID:-1000}:${HOST_GID:-1000}"
+    ports:
+      - "127.0.0.1:${API_PORT:-5080}:5080"
+    environment:
+      ConnectionStrings__Ridgeline: Data Source=/var/lib/ridgeline/ridgeline.db
+      Erp__ExportDirectory: /data/reporting_db
+      Drafts__SampleFile: /data/draft_quotes.json
+      Results__OutputFile: /outputs/routing_results.json
+      StockApi__BaseUrl: http://stock-api:8080/
+      PolicyClock__FixedTime: "${POLICY_TIME-2026-10-12T09:30:00-05:00}"
+    volumes:
+      - ./data:/data:ro
+      - ./outputs:/outputs
+      - database:/var/lib/ridgeline
+    depends_on:
+      stock-api:
+        condition: service_started
+    restart: unless-stopped
+
+  stock-api:
+    image: python:3.13-slim
+    command: ["python", "-u", "/data/mock_stock_api.py"]
+    environment:
+      MOCK_FAILURE_RATE: "${MOCK_FAILURE_RATE:-0.1}"
+      MOCK_LATENCY_MS: "${MOCK_LATENCY_MS:-150}"
+    volumes:
+      - ./data:/data:ro
+    restart: unless-stopped
+
+volumes:
+  database:

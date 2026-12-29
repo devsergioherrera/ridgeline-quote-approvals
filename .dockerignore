@@ -1,0 +1,9 @@
+**/bin
+**/obj
+.git
+.env
+.chat-history
+data
+outputs
+tests
+**/*.db*
