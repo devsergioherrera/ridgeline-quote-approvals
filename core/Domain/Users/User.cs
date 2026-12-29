@@ -34,6 +34,11 @@ public sealed class User
 
     public DateOnly? OutOfOfficeTo { get; private set; }
 
+    /// <summary>False when the ERP export no longer lists the user. Kept so old approvals still show who made them.</summary>
+    public bool IsActive { get; private set; } = true;
+
+    public void Deactivate() => IsActive = false;
+
     public bool IsAvailableOn(DateOnly date) =>
         OutOfOfficeFrom is not DateOnly from || date < from || (OutOfOfficeTo is DateOnly to && date > to);
 
