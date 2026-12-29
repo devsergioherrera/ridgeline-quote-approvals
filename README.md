@@ -6,25 +6,35 @@
 
 ## How to Run
 
-Start the service and the mock stock API (needs Docker):
+You need Docker, `make`, `curl` and `jq`. The tests also need the .NET 10 SDK. Run `make` to see every command.
 
 ```bash
-docker compose up -d --build
+make up      # start the service and the mock stock API
+make load    # process the 10 sample drafts, writes outputs/routing_results.json
+make test    # run the automated tests
+make demo    # run every demo below, about 25 seconds
 ```
 
-Open <http://localhost:5080/swagger>, click **Authorize** and enter a user id: `S01` to `S03` (specialists), `U01` to `U03` (regional managers), `U04` (backup director) or `U05` (VP).
+**Testing guide.** Run `make load` first, then any of these:
 
-Process the 10 sample drafts and write `outputs/routing_results.json`:
+| Command | What it shows | What you should see |
+|---|---|---|
+| `make demo-specialist` | Small quote | `S01` approves and it is done |
+| `make demo-manager` | Discount over 15% | `S01`, then manager `U01` |
+| `make demo-backup` | Manager is away | `U02` is refused, backup `U04` approves |
+| `make demo-vp` | Discount over 25% | `S01`, then VP `U05` |
+| `make demo-duplicate` | Same request twice | `Duplicate`, with no approval steps |
+| `make demo-roles` | Wrong or unknown user | 403 and 401 |
+| `make demo-bulk` | Bulk receive and approve | Two approved, the flagged one refused |
+| `make demo-rule-change` | New rule limit, no release | A 12% discount now needs `U01` |
+| `make demo-old-data` | Stock and prices too old | Two flags |
+| `make demo-stock-down` | Stock API is down | Retries, then `stock unavailable after retries` |
+| `make audit ID=DQ-24106` | Who did what, and when | The full history of one quote |
+| `make metrics` | Volume and speed | Quotes received and mean time to approval |
 
-```bash
-curl -X POST -H "X-User-Id: S01" http://localhost:5080/drafts/import-sample
-```
+Approvals are final, so use `make reset` to start again with clean data. It asks before deleting.
 
-Run the tests (needs the .NET 10 SDK):
-
-```bash
-dotnet test tests
-```
+**By hand:** open <http://localhost:5080/swagger>, click **Authorize** and enter a user id: `S01` to `S03` (specialists), `U01` to `U03` (regional managers), `U04` (backup director) or `U05` (VP).
 
 ## Approach
 
