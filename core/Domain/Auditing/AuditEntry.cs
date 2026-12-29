@@ -32,3 +32,32 @@ public sealed class AuditEntry
 
     public string? Detail { get; init; }
 }
+
+public enum AuditAction
+{
+    DraftReceived,
+    DuplicateDetected,
+    Priced,
+    StockChecked,
+    FlagRaised,
+    FlagResolved,
+    RouteDecided,
+    SentToSpecialist,
+    SpecialistApproved,
+    ReturnedToSpecialist,
+    ApproverAssigned,
+    Approved,
+    Rejected,
+    RuleCreated,
+    RuleChanged,
+    ErpSynced,
+    ClockChanged,
+}
+
+public enum AuditEntityType
+{
+    Quote,
+    Rule,
+    ErpExport,
+    PolicyClock,
+}

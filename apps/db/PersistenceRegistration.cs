@@ -1,7 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using Ridgeline.Application.Ports;
-using Ridgeline.Persistence.Repositories;
 
 namespace Ridgeline.Persistence;
 

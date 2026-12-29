@@ -1,11 +1,12 @@
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Design;
+using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 using Ridgeline.Domain.Auditing;
 using Ridgeline.Domain.Catalog;
 using Ridgeline.Domain.Common;
 using Ridgeline.Domain.Quotes;
 using Ridgeline.Domain.Rules;
 using Ridgeline.Domain.Users;
-using Ridgeline.Persistence.Converters;
 
 namespace Ridgeline.Persistence;
 
@@ -54,4 +55,35 @@ public sealed class RidgelineDbContext(DbContextOptions<RidgelineDbContext> opti
         configuration.Properties<AuditAction>().HaveConversion<string>();
         configuration.Properties<AuditEntityType>().HaveConversion<string>();
     }
+}
+
+/// <summary>One row per ERP export copied into this database.</summary>
+public sealed class ErpExport
+{
+    public int Id { get; private set; }
+
+    public required DateTimeOffset ExportedAt { get; init; }
+
+    public required DateTimeOffset SyncedAt { get; init; }
+}
+
+public sealed class DraftIdConverter() : ValueConverter<DraftId, string>(id => id.Value, value => new DraftId(value));
+
+public sealed class CustomerIdConverter() : ValueConverter<CustomerId, string>(id => id.Value, value => new CustomerId(value));
+
+public sealed class PartNumberConverter() : ValueConverter<PartNumber, string>(id => id.Value, value => new PartNumber(value));
+
+public sealed class UserIdConverter() : ValueConverter<UserId, string>(id => id.Value, value => new UserId(value));
+
+public sealed class RuleIdConverter() : ValueConverter<RuleId, int>(id => id.Value, value => new RuleId(value));
+
+/// <summary>SQLite cannot sort or compare DateTimeOffset, so times are stored as UTC.</summary>
+public sealed class UtcConverter() : ValueConverter<DateTimeOffset, DateTime>(
+    value => value.UtcDateTime, value => new DateTimeOffset(DateTime.SpecifyKind(value, DateTimeKind.Utc)));
+
+/// <summary>Lets "dotnet ef" create migrations without starting the API.</summary>
+public sealed class DesignTimeDbContextFactory : IDesignTimeDbContextFactory<RidgelineDbContext>
+{
+    public RidgelineDbContext CreateDbContext(string[] args) =>
+        new(new DbContextOptionsBuilder<RidgelineDbContext>().UseSqlite("Data Source=design-time.db").Options);
 }

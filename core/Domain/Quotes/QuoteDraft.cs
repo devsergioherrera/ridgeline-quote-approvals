@@ -49,3 +49,6 @@ public sealed record QuoteDraft(
         }
     }
 }
+
+public sealed record DraftLine(
+    int Line, PartNumber PartNumber, string Description, int Quantity, string Unit, decimal ExtractionConfidence);
