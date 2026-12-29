@@ -2,7 +2,7 @@
 
 ## Repository
 
-To be added when the repository is published.
+<https://github.com/devsergioherrera/ridgeline-quote-approvals>
 
 ## How to Run
 
@@ -12,7 +12,7 @@ Start the service and the mock stock API (needs Docker):
 docker compose up -d --build
 ```
 
-Open <http://localhost:5080/scalar/v1> and enter a user id: `S01` to `S03` (specialists), `U01` to `U03` (regional managers), `U04` (backup director) or `U05` (VP).
+Open <http://localhost:5080/swagger>, click **Authorize** and enter a user id: `S01` to `S03` (specialists), `U01` to `U03` (regional managers), `U04` (backup director) or `U05` (VP).
 
 Process the 10 sample drafts and write `outputs/routing_results.json`:
 
