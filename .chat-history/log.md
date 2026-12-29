@@ -18,3 +18,23 @@
 - user_prompt: "I want the bulk approval, but also I want a metrics endpoint for me to show how many quotes we are receiving and what the meantime of the quotes that are getting accepted is.\n\nAlso, make it so that the demo that I'm going to show is on this service. I don't remember the name, so use Context 7, where I can show that it is like an OpenA API, but that's not the name. It starts with S, and also I can put the user ID on there just to authenticate myself."
 - assistant_response_summary: "Checked Context7 (Swagger UI and Scalar on .NET 10, EF Core SQLite limits). Presented ERD, normalized RULE and RULE_CONDITION tables, two pipelines, bulk approval, metrics endpoint, Swagger UI with X-User-Id header, and unit and integration test list. Waiting for approval; no code written."
 - files_affected: ".chat-history/log.md"
+---
+- timestamp: "2026-12-28T19:50:00-05:00"
+- user_prompt: "This system must be idempotent, so every quote must have a unique value and also a state. Keep that in mind, please.\n\nAlso, when I receive a quote, that quote is saved in a transaction, and then the validation process comes after. When I start the API, it will check which things it should check for. It will check the quotes that are in a state that needs to be checked. \n\nScalar for that\n\n--- \n\nTwo clocks, i need to be able to change also the time. \nJust flag it\n\nEverything is approved."
+- assistant_response_summary: "Design approved. Began the build: Scalar as demo page, unique draft_id plus status, save first and validate later through a worker, changeable policy clock. Interrupted by the next prompt while loading coding rules. (Timestamp estimated.)"
+- files_affected: "none"
+---
+- timestamp: "2026-12-28T19:51:00-05:00"
+- user_prompt: "Make it so that the commits are atomic and that they are reversible. Make use of restricted typing and use the design patterns that I told you before."
+- assistant_response_summary: "Built the service in atomic commits: RuleEngine, Quote state machine, DraftReceivedPipeline and ApproverRequiredPipeline, EF Core SQLite adapter with append-only AUDIT_ENTRY, ERP, stock and clock adapters, API with Scalar and QuoteCheckWorker. 33 tests pass and all 10 sample drafts route as calculated. Interrupted during live checks. (Timestamp estimated.)"
+- files_affected: "Directory.Build.props, .editorconfig, .gitignore, .dockerignore, Ridgeline.slnx, dotnet-tools.json, core/**, apps/**, tests/**, Dockerfile, compose.yaml, .env.example, outputs/routing_results.json"
+---
+- timestamp: "2026-12-28T20:10:57-05:00"
+- user_prompt: "Remember that I have to make the demo. I'm currently recording, so please leave the Docker services running. Also, create a task where you are currently or actively watching out for what could have happened on the service, monitoring the logs while I'm doing the presentation."
+- assistant_response_summary: "Confirmed the demo state was clean, left both containers running and started a log, container and health monitor. Wrote the README and ran live checks on an isolated copy on port 5081."
+- files_affected: "README.md, .chat-history/log.md"
+---
+- timestamp: "2026-12-28T20:10:57-05:00"
+- user_prompt: "What i refer is to give me the URL"
+- assistant_response_summary: "Gave the Scalar demo URL http://localhost:5080/scalar/v1 and the user ids to sign in with."
+- files_affected: ".chat-history/log.md"
