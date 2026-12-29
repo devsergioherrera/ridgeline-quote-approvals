@@ -1,0 +1,10 @@
+bin/
+obj/
+.vs/
+.env
+*.db
+*.db-shm
+*.db-wal
+.~lock.*
+__pycache__/
+TestResults/

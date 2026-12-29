@@ -1,0 +1,22 @@
+<Solution>
+  <Folder Name="/apps/" />
+  <Folder Name="/apps/api/">
+    <Project Path="apps/api/Ridgeline.Api.csproj" />
+  </Folder>
+  <Folder Name="/apps/db/">
+    <Project Path="apps/db/Ridgeline.Persistence.csproj" />
+  </Folder>
+  <Folder Name="/apps/integrations/">
+    <Project Path="apps/integrations/Ridgeline.Integrations.csproj" />
+  </Folder>
+  <Folder Name="/core/" />
+  <Folder Name="/core/Application/">
+    <Project Path="core/Application/Ridgeline.Application.csproj" />
+  </Folder>
+  <Folder Name="/core/Domain/">
+    <Project Path="core/Domain/Ridgeline.Domain.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Ridgeline.Tests.csproj" />
+  </Folder>
+</Solution>
